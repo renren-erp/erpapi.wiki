@@ -31,3 +31,19 @@
 ## URL ##
 - 正式环境的url：
 - 测试环境的url：
+
+# 接口订单及说明 #
+## 基础 ##
+### 物流公司查询接口 ###
+#### 业务说明 ####
+获取平台物流公司信息，对接订单发货业务可能货用到。
+#### 方法名称 ####
+expressSearch
+#### 请求参数 ####
+|参数名称   |类型 |必填 |示例值|默认值|描述|
+|:------   |:--- |----|:----|:----|:---|
+|start_time|String|否|2016-09-06 00:00:00||查询开始时间，格式：yyyy-MM-dd HH:mm:ss|
+|end_time|String|否|2016-09-06 00:00:00||查询结束时间,格式：yyyy-MM-dd HH:mm:ss|
+|page_no|Number|否|10|1|页码，取值范围:大于零的整数。|
+|page_size|Number|否|80|100|每页记录数，取值范围:大于零的整数|
+|status|String|否|WAIT_SELLER_SEND_GOODS|WAIT_SELLER_SEND_GOODS|WAIT_BUYER_PAY:等待买家付款,WAIT_SELLER_CHECK:买家已支付,SELLER_CONSIGNED_PART:卖家部分发货,WAIT_SELLER_SEND_GOODS:等待卖家发货 ,WAIT_BUYER_CONFIRM_GOODS :卖家已发货,TRADE_BUYER_SIGNED:买家已签收,TRADE_FINISHED:交易成功,TRADE_CLOSED:取消订单,TRADE_CLOSED_BY_RENREM:关闭订单|
