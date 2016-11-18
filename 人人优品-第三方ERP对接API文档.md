@@ -198,3 +198,91 @@
 |pageNo|Number|1||当前页数|
 |pageSize|Number|100||当前页记录数|
 |data|String|||Json字符串|
+
+
+## 商品 ##
+### 商品查询接口 ###
+#### 业务说明 ####
+查询平台的商品
+#### URL ####
+[url]/goods/goodsSearch
+#### 请求参数 ####
+|参数名称   |类型 |必填 |描述|
+|:------   |:--- |----|:---|
+|start_time|String|否|查询开始时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
+|end_time|String|否|查询结束时间,格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00 |
+|page_no|Number|否|页码，取值范围:大于零的整数。例如：10，默认值：1|
+|page_size|Number|否|每页记录数，取值范围:大于零的整数，例如:80,默认值：100|
+|date_type|Number|否|1按创建时间，2按修改时间。默认：1|
+|bn|String|否|商品编码，一个商品包含多个sku|
+|sku|String|否|商品SKU|
+
+### 返回值 ###
+|名称|类型|实例值|默认值|描述|
+|---|----|-----|------|----|
+|code|Number|0|-1|返回状态码|
+|description|String|成功/失败||状态说明|
+|totalCount|Number|20||结果总记录数|
+|pageNo|Number|1||当前页数|
+|pageSize|Number|100||当前页记录数|
+|data|String|List```<Items>```||Json字符串|
+
+### Items ####
+|名称|类型|实例值|默认值|描述|
+|---|----|-----|------|----|
+|goods_id|String||平台商品编号(id)|
+|product_id|String||规格ID|
+|titel|String||商品名称|
+|sku_name|String||规格名称|
+|bn|String||商品编码|
+|sku|String||商品sku|
+|marketable|String||上架状态(instock:下架,onsale:出售中)|
+
+
+## 库存 ##
+### 库存查询接口 ###
+|参数名称   |类型 |必填 |描述|
+|:------   |:--- |----|:---|
+|start_time|String|否|查询开始时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
+|end_time|String|否|查询结束时间,格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00 |
+|page_no|Number|否|页码，取值范围:大于零的整数。例如：10，默认值：1|
+|page_size|Number|否|每页记录数，取值范围:大于零的整数，例如:80,默认值：100|
+|date_type|Number|否|1按创建时间，2按修改时间。默认：1|
+|bn|String|否|商品编码，一个商品包含多个sku|
+|sku|String|否|商品SKU|
+### 返回值 ###
+|名称|类型|实例值|默认值|描述|
+|---|----|-----|------|----|
+|code|Number|0|-1|返回状态码|
+|description|String|成功/失败||状态说明|
+|totalCount|Number|20||结果总记录数|
+|pageNo|Number|1||当前页数|
+|pageSize|Number|100||当前页记录数|
+|data|String|List```<Stocks>```||Json字符串|
+
+
+### Stocks ###
+|名称|类型|描述|
+|---|---|-----|
+|goods_id|bigint|商品编号|
+|product_id|bigint|商品规格编号|
+|bn|varchar|商品编码|
+|barcode|varchar|商品条码，SKU|
+|nums|int|库存|
+|frozen_stocks|int|冻结库存|
+
+### 库存更新接口 ###
+|参数名称   |类型 |必填 |描述|
+|:------   |:--- |----|:---|
+|sku|String|是|商品SKU|
+|nums|Number|是|库存|
+
+### 返回值 ###
+|名称|类型|实例值|默认值|描述|
+|---|----|-----|------|----|
+|code|Number|0|-1|返回状态码|
+|description|String|成功/失败||状态说明|
+|totalCount|Number|20||结果总记录数|
+|pageNo|Number|1||当前页数|
+|pageSize|Number|100||当前页记录数|
+|data|String|||Json字符串|
