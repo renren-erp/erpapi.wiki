@@ -243,11 +243,10 @@
 ### 库存查询接口 ###
 |参数名称   |类型 |必填 |描述|
 |:------   |:--- |----|:---|
-|start_time|String|否|查询开始时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
-|end_time|String|否|查询结束时间,格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00 |
+|start_time|String|否|查询开始修改时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
+|end_time|String|否|查询结束修改时间,格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00 |
 |page_no|Number|否|页码，取值范围:大于零的整数。例如：10，默认值：1|
 |page_size|Number|否|每页记录数，取值范围:大于零的整数，例如:80,默认值：100|
-|date_type|Number|否|1按创建时间，2按修改时间。默认：1|
 |bn|String|否|商品编码，一个商品包含多个sku|
 |sku|String|否|商品SKU|
 ### 返回值 ###
@@ -270,6 +269,7 @@
 |barcode|varchar|商品条码，SKU|
 |nums|int|库存|
 |frozen_stocks|int|冻结库存|
+|marketable|String|上架状态(ture:上架,false:下架)|
 
 ### 库存更新接口 ###
 |参数名称   |类型 |必填 |描述|
