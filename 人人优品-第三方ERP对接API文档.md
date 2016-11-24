@@ -74,7 +74,7 @@
 |start_time|String|是|查询开始时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
 |end_time|String|是|查询结束时间,格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00 |
 |page_no|Number|否|页码，取值范围:大于零的整数。例如：10，默认值：1|
-|page_size|Number|否|每页记录数，取值范围:大于零的整数，例如:80,默认值：100|
+|page_size|Number|否|每页记录数，取值范围:1-100的整数，例如:80,默认值：50|
 |out_status|String|否|WAIT_BUYER_PAY:等待买家付款,WAIT_SELLER_CHECK:买家已支付,SELLER_CONSIGNED_PART:卖家部分发货,WAIT_SELLER_SEND_GOODS:等待卖家发货 ,WAIT_BUYER_CONFIRM_GOODS :卖家已发货,TRADE_BUYER_SIGNED:买家已签收,TRADE_FINISHED:交易成功,TRADE_CLOSED:取消订单,TRADE_CLOSED_BY_RENREM:关闭订单，默认值：WAIT_SELLER_SEND_GOODS|
 |date_type|Number|否|1按创建时间，2按修改时间，3下单时间。默认：1|
 ### 返回值 ###
@@ -207,7 +207,7 @@
 |start_time|String|否|查询开始时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
 |end_time|String|否|查询结束时间,格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00 |
 |page_no|Number|否|页码，取值范围:大于零的整数。例如：10，默认值：1|
-|page_size|Number|否|每页记录数，取值范围:大于零的整数，例如:80,默认值：100|
+|page_size|Number|否|每页记录数，取值范围:1-100的整数，例如:80,默认值：50|
 |date_type|Number|否|1按创建时间，2按修改时间。默认：1|
 |bn|String|否|商品编码，一个商品包含多个sku|
 |sku|String|否|商品SKU|
@@ -246,7 +246,7 @@
 |start_time|String|否|查询开始修改时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
 |end_time|String|否|查询结束修改时间,格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00 |
 |page_no|Number|否|页码，取值范围:大于零的整数。例如：10，默认值：1|
-|page_size|Number|否|每页记录数，取值范围:大于零的整数，例如:80,默认值：100|
+|page_size|Number|否|每页记录数，取值范围:1-100的整数，例如:80,默认值：50|
 |bn|String|否|商品编码，一个商品包含多个sku|
 |sku|String|否|商品SKU|
 
