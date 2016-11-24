@@ -45,7 +45,7 @@
 #### 业务说明 ####
 获取平台物流公司信息，对接订单发货业务可能货用到。
 #### 方法名称 ####
-[url]/base/expressSearch
+[url]/base/batchQueryExpresses
 #### 请求参数 ####
 只需系统请求参数
 #### 返回结果 ####
@@ -91,7 +91,7 @@
 #### 业务说明 ####
 通过订单编号查询人人平台订单
 #### URL ####
-[url]/orders/ordersGet
+[url]/orders/singleQueryOrder
 #### 请求参数 ####
 |参数名称   |类型 |必填 |描述|
 |:------   |:--- |----|:---|
@@ -129,6 +129,7 @@
 |deliver_time|String|发货时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
 |consignee_name|String|收货人|
 |consignee_mobile|String|收货人手机号|
+|real_name|String|真实姓名|
 |consignee_passport|String|收货人证件号|
 |province|String|省|
 |city|String|市|
@@ -136,7 +137,6 @@
 |address|String|详细地址|
 |pay_name|String|支付方式名称|
 |out_trade_no|String|支付流水号|
-|real_name|String|真实姓名|
 |ctime|String|创建时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
 |mtime|String|最新改时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
 |order_items|```List<OrderItems>```|订单明细信息|
@@ -148,9 +148,9 @@
 |goods_id|String|商品编号|
 |product_id|String|商品规格编号|
 |nums|Number|商品数量|
-|price|Double|商品单价|
-|cost|Double|成本价|
-|amount|Double|商品总价|
+|price|Double|销售商品单价|
+|cost|Double|供货商品单价|
+|amount|Double|销售商品总价|
 |pmt_amount|Double|优惠金额|
 |final_amount|Double|最终价格 = 总价格 - 优惠金额|
 |name|String|商品名称|
@@ -164,7 +164,7 @@
 #### 业务说明 ####
 将订单标记为拣货状态，供应商平台获取订单以后应该将订单标记为拣货状态
 #### URL ####
-[url]/orders/ordersPick
+[url]/orders/pickOrder
 #### 请求参数 ####
 |参数名称   |类型 |必填 |描述|
 |:------   |:--- |----|:---|
@@ -179,7 +179,7 @@
 #### 业务说明 ####
 供应商调用发货接口，在我们平台发货
 #### URL ####
-[url]/orders/ordersDeliver
+[url]/orders/deliverOrder
 #### 请求参数 ####
 |参数名称   |类型 |必填 |描述|
 |:------   |:--- |----|:---|
@@ -200,7 +200,7 @@
 #### 业务说明 ####
 查询平台的商品
 #### URL ####
-[url]/goods/goodsSearch
+[url]/goods/batchQueryGoods
 #### 请求参数 ####
 |参数名称   |类型 |必填 |描述|
 |:------   |:--- |----|:---|
@@ -239,7 +239,7 @@
 #### 业务说明 ####
 查询商品的库存
 #### URL ####
-[url]/stocks/stockSearch
+[url]/stocks/batchQueryStock
 ### 请求参数 ###
 |参数名称   |类型 |必填 |描述|
 |:------   |:--- |----|:---|
@@ -276,7 +276,7 @@
 #### 业务说明 ####
 更新商品的库存
 #### URL ####
-[url]/stocks/update
+[url]/stocks/updateStock
 
 ### 请求参数
 |参数名称   |类型 |必填 |描述|
