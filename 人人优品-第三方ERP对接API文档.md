@@ -67,7 +67,7 @@
 #### 业务说明 ####
 按照时间段批量查询人人平台订单
 #### URL ####
-[url]/orders/ordersSearch
+[url]/orders/batchQueryOrder
 #### 请求参数 ####
 |参数名称   |类型 |必填 |描述|
 |:------   |:--- |----|:---|
