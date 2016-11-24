@@ -16,7 +16,7 @@
 | appid | String  | 是     |商城分配给用户的 appid|
 | session_key| String  | 是     |平台分配给应用的 session_key|
 | method    | String  | 是     |调用API名称 |
-|timestamp  | String  | 是     |时间戳，格式为yyyy-MM-dd HH:mm:ss，例如：2016-09-06 00:00:00。检查发起请求时间与服务器时间相差多大，判断是否回放请求
+|timestamp  | String  | 是     |时间戳，格式为yyyy-MM-dd HH:mm:ss，例如：2016-09-06 00:00:00。检查发起请求时间与服务器时间相差多大，判断是否回放请求(前后5分钟)
 |v          |String   | 是     |服务方法的版本号，默认值"2.0"|
 |format     |String   | 是	   |通信格式，当前只支持json格式,默认值"json"|
 |sign       |String   | 是     |签名，平台通过它验证请求数据的合法性。加密算法平台提供|
