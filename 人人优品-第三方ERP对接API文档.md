@@ -236,6 +236,12 @@
 |bn|String||商品编码|
 |sku|String||商品sku|
 |marketable|String||上架状态(instock:下架,onsale:出售中)|
+|price|Double|商品销售价格|
+|cost|Double|商品供货价格|
+|nums|Number|实际库存|
+|frozen_stocks|冻结库存|
+|ctime|String|创建时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
+|mtime|String|修改时间, 格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
 
 
 ## 库存 ##
