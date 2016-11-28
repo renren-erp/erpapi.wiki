@@ -227,19 +227,19 @@
 |data|String|List```<Items>```||Json字符串|
 
 ### Items ####
-|名称|类型|实例值|默认值|描述|
-|---|----|-----|------|----|
-|goods_id|String||平台商品编号(id)|
-|product_id|String||规格ID|
-|titel|String||商品名称|
-|sku_name|String||规格名称|
-|bn|String||商品编码|
-|sku|String||商品sku|
-|marketable|String||上架状态(instock:下架,onsale:出售中)|
+|名称|类型|描述|
+|---|----|----|
+|goods_id|String|平台商品编号(id)|
+|product_id|String|规格ID|
+|titel|String|商品名称|
+|sku_name|String|规格名称|
+|bn|String|商品编码|
+|sku|String|商品sku|
+|marketable|String|上架状态(instock:下架,onsale:出售中)|
 |price|Double|商品销售价格|
 |cost|Double|商品供货价格|
 |nums|Number|实际库存|
-|frozen_stocks|冻结库存|
+|frozen_stocks|Number|冻结库存|
 |ctime|String|创建时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
 |mtime|String|修改时间, 格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
 
