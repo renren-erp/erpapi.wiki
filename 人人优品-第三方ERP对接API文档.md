@@ -136,6 +136,9 @@
 |city|String|市|
 |district|String|区|
 |address|String|详细地址|
+|express_code|String|物流公司代码|
+|express_name|String|物流公司名称|
+|express_no|String|运单号|
 |pay_name|String|支付方式名称|
 |out_trade_no|String|支付流水号|
 |ctime|String|创建时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
