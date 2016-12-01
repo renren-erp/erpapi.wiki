@@ -125,9 +125,9 @@
 |total_cost|Double|供应商结算金额,格式:0.00|
 |final_amount|Double|最终金额,格式:0.00|
 |memo|String|买家留言|
-|created|String|下单时间,请使用ctime获取增量数据,格式:格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
-|payed_time|String|支付时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
-|deliver_time|String|发货时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
+|created|String|下单时间,请使用ctime获取增量数据,格式:格式：yyyy-MM-dd HH:mm:ss例如:2016-09-06 00:00:00 (注意：为空时返回null)|
+|payed_time|String|支付时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 (注意：为空时返回null)|
+|deliver_time|String|发货时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 (注意：为空时返回null)|
 |consignee_name|String|收货人|
 |consignee_mobile|String|收货人手机号|
 |real_name|String|真实姓名|
@@ -141,8 +141,8 @@
 |express_no|String|运单号|
 |pay_name|String|支付方式名称|
 |out_trade_no|String|支付流水号|
-|ctime|String|创建时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
-|mtime|String|最新改时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
+|ctime|String|创建时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 (注意：为空时返回null)|
+|mtime|String|最新改时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 (注意：为空时返回null)|
 |order_items|```List<OrderItems>```|订单明细信息|
 
 ### OrderItems ###
@@ -240,8 +240,8 @@
 |cost|Double|商品供货价格|
 |nums|Number|实际库存|
 |frozen_stocks|Number|冻结库存|
-|ctime|String|创建时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
-|mtime|String|修改时间, 格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
+|ctime|String|创建时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 (注意：为空时返回null)|
+|mtime|String|修改时间, 格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 (注意：为空时返回null)|
 
 
 ## 库存 ##
