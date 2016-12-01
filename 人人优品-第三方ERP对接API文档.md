@@ -41,7 +41,7 @@
 
 # 接口订单及说明 #
 ## 基础 ##
-### 物流公司查询接口 (method = BatchQueryExpresses) ###
+### 物流公司查询接口 (method = batchQueryExpresses) ###
 #### 业务说明 ####
 获取平台物流公司信息，对接订单发货业务可能货用到。
 #### 方法名称 ####
@@ -63,7 +63,7 @@
 |name|String|物流公司名称|
 
 ## 订单 ##
-###  批量订单查询接口 (method = BatchQueryOrder) ###
+###  批量订单查询接口 (method = batchQueryOrder) ###
 #### 业务说明 ####
 按照时间段批量查询人人平台订单
 #### URL ####
@@ -87,7 +87,7 @@
 |pageSize|Number|100||当前页记录数|
 |data|```List<Orders>```|||Json字符串|
 
-###  单个订单查询接口 (method = SingleQueryOrder) ###
+###  单个订单查询接口 (method = singleQueryOrder) ###
 #### 业务说明 ####
 通过订单编号查询人人平台订单
 #### URL ####
@@ -164,7 +164,7 @@
 
 
 
-###  订单拣货接口 (method = PickOrder) ###
+###  订单拣货接口 (method = pickOrder) ###
 #### 业务说明 ####
 将订单标记为拣货状态，供应商平台获取订单以后应该将订单标记为拣货状态
 #### URL ####
@@ -179,7 +179,7 @@
 |code|Number|0|0|返回状态码|
 |description|String|成功/失败||状态说明|
 
-###  订单发货接口 (method = DeliverOrder) ###
+###  订单发货接口 (method = deliverOrder) ###
 #### 业务说明 ####
 供应商调用发货接口，在我们平台发货
 #### URL ####
@@ -200,7 +200,7 @@
 
 
 ## 商品 ##
-### 商品查询接口 (method = BatchQueryGoods) ###
+### 商品查询接口 (method = batchQueryGoods) ###
 #### 业务说明 ####
 查询平台的商品
 #### URL ####
@@ -245,7 +245,7 @@
 
 
 ## 库存 ##
-### 库存查询接口 (method = BatchQueryStock) ###
+### 库存查询接口 (method = batchQueryStock) ###
 #### 业务说明 ####
 查询商品的库存
 #### URL ####
@@ -282,7 +282,7 @@
 |frozen_stocks|Number|冻结库存|
 |marketable|String|上架状态(ture:上架,false:下架)|
 
-### 库存更新接口 (method = UpdateStock) ###
+### 库存更新接口 (method = updateStock) ###
 #### 业务说明 ####
 更新商品的库存
 #### URL ####
