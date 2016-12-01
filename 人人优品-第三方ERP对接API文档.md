@@ -305,8 +305,8 @@
 |---    |-------   |
 |0|请求处理成功|
 |1| 其他错误|
-|2| Content-Type错误 (允许的类型：application/json;charset=UTF-8 和 text/plain;charset=UTF-8)|
-|3| 参数类型错误|
+|2| Content-Type错误 (允许的类型：application/json;charset=UTF-8 或 application/x-www-form-urlencoded;charset=UTF-8)|
+|3| 解析请求内容错误|
 |4| 缺少请求参数|
 |5| 缺少'appid'参数|
 |6| 缺少'session_key'参数|
