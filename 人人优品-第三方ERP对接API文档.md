@@ -37,7 +37,7 @@
 
 ## URL ##
 - 正式环境的url：
-- 测试环境的url：
+- 测试环境的url：http://112.74.27.159:8090
 
 # 接口订单及说明 #
 ## 基础 ##
@@ -56,11 +56,36 @@
 |totalCount|Number|20||结果总记录数|
 |data|```List<Expresses>```|||Json字符串|
 
+
+#### 返回示例 ####
+
+
+```
+{
+    "code": "0",
+    "data": [
+        {
+            "code": "shunfeng",
+            "name": "顺丰速运"
+        },
+        {
+            "code": "zhongtong",
+            "name": "中通快递"
+        }
+    ],
+    "description": "请求处理成功",
+    "totalCount": 2
+}
+```
+
+
 ### Expresses ###
 |名称|类型|描述|
 |---|---|---|
 |code|String|物流公司编号|
 |name|String|物流公司名称|
+
+
 
 ## 订单 ##
 ###  批量订单查询接口 (method = batchQueryOrder) ###
@@ -77,7 +102,7 @@
 |page_size|Number|否|每页记录数，取值范围:1-100的整数，例如:80,默认值：50|
 |out_status|String|否|WAIT_BUYER_PAY:等待买家付款,WAIT_SELLER_CHECK:买家已支付,SELLER_CONSIGNED_PART:卖家部分发货,WAIT_SELLER_SEND_GOODS:等待卖家发货 ,WAIT_BUYER_CONFIRM_GOODS :卖家已发货,TRADE_BUYER_SIGNED:买家已签收,TRADE_FINISHED:交易成功,TRADE_CLOSED:取消订单,TRADE_CLOSED_BY_RENREM:关闭订单，默认值：WAIT_SELLER_SEND_GOODS|
 |date_type|Number|否|1按创建时间，2按修改时间，3下单时间。默认：1|
-### 返回值 ###
+#### 返回值 ####
 |名称|类型|实例值|默认值|描述|
 |---|----|-----|------|----|
 |code|Number|0|0|返回状态码|
@@ -86,6 +111,74 @@
 |pageNo|Number|1||当前页数|
 |pageSize|Number|100||当前页记录数|
 |data|```List<Orders>```|||Json字符串|
+
+#### 返回示例 ####
+```
+{
+    "code": "0",
+    "description": "请求处理成功",
+    "totalCount": 376,
+    "pageNo": 2,
+    "pageSize": 1,
+    "data": [
+        {
+            "flow_id": "201607010002433459",
+            "type": "SALES",
+            "provider_name": "HK World Trade",
+            "invoice": "",
+            "invoice_type": "general",
+            "pay_status": "PAYED",
+            "ship_status": "SENDING",
+            "out_status": "TRADE_FINISHED",
+            "itemnum": 2,
+            "mark_text": "",
+            "payed": 138,
+            "pmt_amount": 0,
+            "provider_pmt_amount": 0,
+            "ship_fee": 0,
+            "total_amount": 138,
+            "total_cost": 76,
+            "final_amount": 138,
+            "memo": "",
+            "created": "2016-07-01 00:02:43",
+            "payed_time": "2016-07-01 00:02:51",
+            "deliver_time": "2016-07-01 10:00:19",
+            "consignee_name": "张琳",
+            "consignee_mobile": "13877599061",
+            "real_name": "",
+            "consignee_passport": "",
+            "province": "广西壮族自治区",
+            "city": "玉林市",
+            "district": "玉州区",
+            "address": "广西玉林市玉州区金玉路377号东方巴黎小区8栋一单元1302",
+            "express_code": "",
+            "express_name": "",
+            "express_no": "",
+            "pay_name": "微信支付",
+            "out_trade_no": "4003122001201607018157064839",
+            "ctime": "2016-07-01 00:02:43",
+            "mtime": "2016-09-14 15:49:18",
+            "order_items": [
+                {
+                    "item_id": 1622418,
+                    "goods_id": 64,
+                    "product_id": 57216,
+                    "nums": 2,
+                    "price": 69,
+                    "cost": 38,
+                    "amount": 138,
+                    "pmt_amount": 0,
+                    "final_amount": 138,
+                    "name": "膜界神话！韩国 Leaders丽得姿第三代水库面膜10片",
+                    "spec_value_name": "10片/盒",
+                    "bn": "R0001GH000038",
+                    "sku": "R0001GH00003801"
+                }
+            ]
+        }
+    ]
+}
+```
 
 ###  单个订单查询接口 (method = singleQueryOrder) ###
 #### 业务说明 ####
@@ -96,12 +189,76 @@
 |参数名称   |类型 |必填 |描述|
 |:------   |:--- |----|:---|
 |flow_id|String|是|订单编号。例如：201611171645316465|
-### 返回值 ###
+#### 返回值 ####
 |名称|类型|实例值|默认值|描述|
 |---|----|-----|------|----|
 |code|Number|0|0|返回状态码|
 |description|String|成功/失败||状态说明|
 |data|```Orders```|||Json字符串|
+
+#### 返回示例 ####
+
+```
+{
+    "code": "0",
+    "description": "请求处理成功",
+    "data": {
+        "flow_id": "201608272242326700",
+        "type": "SALES",
+        "provider_name": "HK World Trade",
+        "invoice": "",
+        "invoice_type": "general",
+        "pay_status": "PAYED",
+        "ship_status": "NOT_SHIP",
+        "out_status": "WAIT_SELLER_SEND_GOODS",
+        "itemnum": 1,
+        "mark_text": "",
+        "payed": 89,
+        "pmt_amount": 0,
+        "provider_pmt_amount": 0,
+        "ship_fee": 0,
+        "total_amount": 89,
+        "total_cost": 70,
+        "final_amount": 89,
+        "memo": "",
+        "created": "2016-08-27 22:42:32",
+        "payed_time": "2016-08-27 22:42:39",
+        "deliver_time": null,
+        "consignee_name": "奉华强",
+        "consignee_mobile": "13617386250",
+        "real_name": "",
+        "consignee_passport": "",
+        "province": "湖南省",
+        "city": "娄底市",
+        "district": "新化县",
+        "address": "水车镇水车村1组",
+        "express_code": "",
+        "express_name": "",
+        "express_no": "",
+        "pay_name": "微信支付",
+        "out_trade_no": "4003912001201608272409371436",
+        "ctime": "2016-10-13 11:29:55",
+        "mtime": "2016-10-13 11:29:55",
+        "order_items": [
+            {
+                "item_id": 2144639,
+                "goods_id": 5415,
+                "product_id": 23093,
+                "nums": 1,
+                "price": 89,
+                "cost": 70,
+                "amount": 89,
+                "pmt_amount": 0,
+                "final_amount": 89,
+                "name": "日本东美堂TBD 308生酵素天然果蔬浓缩酵素排毒60粒",
+                "spec_value_name": "数量:60粒/包",
+                "bn": "R0001YY000005",
+                "sku": "R0001YY00000501"
+            }
+        ]
+    }
+}
+```
 
 
 ### Orders ###
@@ -125,9 +282,9 @@
 |total_cost|Double|供应商结算金额,格式:0.00|
 |final_amount|Double|最终金额,格式:0.00|
 |memo|String|买家留言|
-|created|String|下单时间,请使用ctime获取增量数据,格式:格式：yyyy-MM-dd HH:mm:ss例如:2016-09-06 00:00:00 (注意：为空时返回null)|
-|payed_time|String|支付时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 (注意：为空时返回null)|
-|deliver_time|String|发货时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 (注意：为空时返回null)|
+|created|String|下单时间,请使用ctime获取增量数据,格式:格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
+|payed_time|String|支付时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00,时间为空返回'null'|
+|deliver_time|String|发货时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
 |consignee_name|String|收货人|
 |consignee_mobile|String|收货人手机号|
 |real_name|String|真实姓名|
@@ -141,8 +298,8 @@
 |express_no|String|运单号|
 |pay_name|String|支付方式名称|
 |out_trade_no|String|支付流水号|
-|ctime|String|创建时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 (注意：为空时返回null)|
-|mtime|String|最新改时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 (注意：为空时返回null)|
+|ctime|String|创建时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
+|mtime|String|最新改时间,格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
 |order_items|```List<OrderItems>```|订单明细信息|
 
 ### OrderItems ###
@@ -179,6 +336,14 @@
 |code|Number|0|0|返回状态码|
 |description|String|成功/失败||状态说明|
 
+#### 返回示例 ####
+```
+{
+    "code": "0",
+    "description": "请求处理成功"
+}
+```
+
 ###  订单发货接口 (method = deliverOrder) ###
 #### 业务说明 ####
 供应商调用发货接口，在我们平台发货
@@ -188,7 +353,7 @@
 |参数名称   |类型 |必填 |描述|
 |:------   |:--- |----|:---|
 |flow_id|String|是|订单编号。例如：201611171645316465|
-|expresses_code|String|是|物流公司编号(调用物流接口获取)|
+|express_code|String|是|物流公司编号(调用物流接口获取)|
 |express_no|String|是|快递单号|
 |description|String|否|发货说明|
 
@@ -198,6 +363,13 @@
 |code|Number|0|0|返回状态码|
 |description|String|成功/失败||状态说明|
 
+#### 返回示例 ####
+```
+{
+    "code": "0",
+    "description": "请求处理成功"
+}
+```
 
 ## 商品 ##
 ### 商品查询接口 (method = batchQueryGoods) ###
@@ -226,6 +398,49 @@
 |pageSize|Number|100||当前页记录数|
 |data|String|List```<Items>```||Json字符串|
 
+#### 返回结果示例 ####
+```
+{
+    "code": "0",
+    "description": "请求处理成功",
+    "totalCount": 2,
+    "pageNo": 1,
+    "pageSize": 50,
+    "data": [
+        {
+            "goods_id": "117",
+            "product_id": "55",
+            "title": "【开始抢购25元】韩国The face shop天然草本洗面奶170g",
+            "sku_name": "规格:水蜜桃味|深层去黑头",
+            "bn": "RA042004",
+            "sku": "8806364010684",
+            "marketable": "instock",
+            "price": 25,
+            "cost": 15,
+            "nums": 0,
+            "frozen_stocks": 0,
+            "ctime": "2016-08-19 12:34:00",
+            "mtime": "2016-08-19 12:34:00"
+        },
+        {
+            "goods_id": "117",
+            "product_id": "58",
+            "title": "【开始抢购25元】韩国The face shop天然草本洗面奶170g",
+            "sku_name": "规格:绿豆味|消炎抗痘",
+            "bn": "RA042004",
+            "sku": "8806364010646",
+            "marketable": "instock",
+            "price": 25,
+            "cost": 15,
+            "nums": 0,
+            "frozen_stocks": 0,
+            "ctime": "2016-08-19 12:34:00",
+            "mtime": "2016-08-19 12:34:00"
+        }
+    ]
+}
+```
+
 ### Items ####
 |名称|类型|描述|
 |---|----|----|
@@ -240,8 +455,8 @@
 |cost|Double|商品供货价格|
 |nums|Number|实际库存|
 |frozen_stocks|Number|冻结库存|
-|ctime|String|创建时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 (注意：为空时返回null)|
-|mtime|String|修改时间, 格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 (注意：为空时返回null)|
+|ctime|String|创建时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
+|mtime|String|修改时间, 格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
 
 
 ## 库存 ##
@@ -269,6 +484,37 @@
 |pageNo|Number|1||当前页数|
 |pageSize|Number|100||当前页记录数|
 |data|String|List```<Stocks>```||Json字符串|
+
+#### 返回值示例 ####
+```
+{
+    "code": "0",
+    "description": "请求处理成功",
+    "totalCount": 2,
+    "pageNo": 1,
+    "pageSize": 50,
+    "data": [
+        {
+            "goods_id": "117",
+            "product_id": "55",
+            "bn": "RA042004",
+            "sku": "8806364010684",
+            "nums": 0,
+            "frozen_stocks": 0,
+            "marketable": "false"
+        },
+        {
+            "goods_id": "117",
+            "product_id": "58",
+            "bn": "RA042004",
+            "sku": "8806364010646",
+            "nums": 0,
+            "frozen_stocks": 0,
+            "marketable": "false"
+        }
+    ]
+}
+```
 
 
 ### Stocks ###
@@ -300,6 +546,13 @@
 |code|Number|0|0|返回状态码|
 |description|String|成功/失败||状态说明|
 
+#### 返回示例 ####
+```
+{
+    "code": "0",
+    "description": "请求处理成功"
+}
+```
 ## 状态码说明
 |状态码   |描述   |
 |---    |-------   |
