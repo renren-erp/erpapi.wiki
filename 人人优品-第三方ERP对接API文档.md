@@ -36,7 +36,7 @@
 1. 把生成的sign签名值以及系统级输入参数和其它参数一起通过HTTP POST 请求发送给人人系统服务开放平台；
 
 ## URL ##
-- 正式环境的url：
+- 正式环境的url：http://erpapi.renrenyoupin.com/v2/
 - 测试环境的url：http://112.74.27.159:8090
 
 # 接口订单及说明 #
