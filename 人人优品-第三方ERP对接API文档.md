@@ -36,7 +36,7 @@
 1. 把生成的sign签名值以及系统级输入参数和其它参数一起通过HTTP POST 请求发送给人人系统服务开放平台；
 
 ## URL ##
-- 正式环境的url：http://erpapi.renrenyoupin.com/v2/
+- 正式环境的url：
 - 测试环境的url：http://112.74.27.159:8090
 
 # 接口订单及说明 #
@@ -47,7 +47,7 @@
 #### 方法名称 ####
 [url]/base/batchQueryExpresses
 #### 请求参数 ####
-只需系统请求参数，支付GET请求
+只需系统请求参数
 #### 返回结果 ####
 |名称|类型|实例值|默认值|描述|
 |---|----|-----|------|----|
@@ -356,6 +356,75 @@
 |express_code|String|是|物流公司编号(调用物流接口获取)|
 |express_no|String|是|快递单号|
 |description|String|否|发货说明|
+
+### 返回值 ###
+|名称|类型|实例值|默认值|描述|
+|---|----|-----|------|----|
+|code|Number|0|0|返回状态码|
+|description|String|成功/失败||状态说明|
+
+#### 返回示例 ####
+```
+{
+    "code": "0",
+    "description": "请求处理成功"
+}
+```
+
+
+### 取消订单查询接口 (method = batchQueryCancelOrder) ###
+#### 业务说明 ####
+查询顾客取消订单申请
+#### URL ####
+[url]/orders/batchQueryCancelOrder
+#### 请求参数 ####
+|参数名称   |类型 |必填 |描述|
+|:------   |:--- |----|:---|
+|start_time|String|否|查询开始时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
+|end_time|String|否|查询结束时间,格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00 |
+|refund_status|String|否|退款状态:REFUND_WAIT_AGREE(申请退款，待客服/卖家同意),REFUND_SELLER_AGREE(客服/卖家同意退款),REFUND_CLOSED(退款关闭，用户主动取消退款),REFUND_SUCCESS(退款成功，财务已打款),默认:REFUND_WAIT_AGREE|
+|page_no|Number|否|页码，取值范围:大于零的整数。例如：10，默认值：1|
+|page_size|Number|否|每页记录数，取值范围:1-100的整数，例如:80,默认值：50|
+|date_type|Number|否|1按创建时间，2按修改时间。默认：1|
+|flow_id|String|是|订单编号。例如：201611171645316465|
+
+### 返回值 ###
+|名称|类型|实例值|默认值|描述|
+|---|----|-----|------|----|
+|code|Number|0|0|返回状态码|
+|description|String|成功/失败||状态说明|
+|totalCount|Number|20||结果总记录数|
+|pageNo|Number|1||当前页数|
+|pageSize|Number|100||当前页记录数|
+|data|String|List```<RefundOrder>```||Json字符串|
+
+#### 返回结果示例 ####
+```
+```
+
+### RefundOrder ####
+|名称|类型|描述|
+|---|----|----|
+|refund_flow_id|String|平台退款单号,例如:RF201606021424580205|
+|flow_id|String|订单编号。例如：201611171645316465|
+|created|String|申请退款时间。格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00|
+|refund_time|String|退款时间。格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00|
+|total_amount|Double|订单总金额,格式:0.00|
+|refund_amount|Double|退款金额,格式:0.00|
+|refund_status|String|退款状态:REFUND_WAIT_AGREE(申请退款，待客服/卖家同意),REFUND_SELLER_AGREE(客服/卖家同意退款),REFUND_CLOSED(退款关闭，用户主动取消退款),REFUND_SUCCESS(退款成功，财务已打款)|
+|ctime|String|创建时间:格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00|
+|mtime|String|修改时间:格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00|
+
+
+###  同意取消订单接口 (method = agreeRefundOrder) ###
+#### 业务说明 ####
+供应商调用发货接口，在我们平台发货
+#### URL ####
+[url]/orders/agreeRefundOrder
+#### 请求参数 ####
+|参数名称   |类型 |必填 |描述|
+|:------   |:--- |----|:---|
+|flow_id|String|是|平台退款单号,例如:RF201606021424580205|
 
 ### 返回值 ###
 |名称|类型|实例值|默认值|描述|
