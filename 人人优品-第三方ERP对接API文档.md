@@ -100,7 +100,7 @@
 |end_time|String|是|查询结束时间,格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00 |
 |page_no|Number|否|页码，取值范围:大于零的整数。例如：10，默认值：1|
 |page_size|Number|否|每页记录数，取值范围:1-100的整数，例如:80,默认值：50|
-|out_status|String|否|WAIT_SELLER_SEND_GOODS:等待卖家发货 ,WAIT_BUYER_CONFIRM_GOODS :卖家已发货,TRADE_BUYER_SIGNED:买家已签收,TRADE_FINISHED:交易成功,TRADE_CLOSED:取消订单。默认值：WAIT_SELLER_SEND_GOODS|
+|out_status|String|否|对外状态:WAIT_SELLER_SEND_GOODS:等待卖家发货 ,WAIT_BUYER_CONFIRM_GOODS :卖家已发货,TRADE_BUYER_SIGNED:买家已签收,TRADE_FINISHED:交易成功,TRADE_CLOSED:取消订单。默认值：WAIT_SELLER_SEND_GOODS|
 |date_type|Number|否|1按创建时间，2按修改时间，3下单时间。默认：1|
 #### 返回值 ####
 |名称|类型|实例值|默认值|描述|
