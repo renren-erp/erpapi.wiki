@@ -275,11 +275,11 @@
 |itemnum|Number|订单商品数量|
 |mark_text|String|客服备注|
 |payed|Double|支付金额,格式:0.00|
-|pmt_amount|Double|平台优惠金额,格式:0.00|
-|provider_pmt_amount|Double|供应商优惠金额,格式:0.00|
+|pmt_amount|Double|订单优惠金额,格式:0.00|
+|pro_pmt_amount|Double|供应商优惠金额,格式:0.00|
 |ship_fee|Double|邮费,格式:0.00|
 |total_amount|Double|商品总金额,格式:0.00|
-|total_cost|Double|供应商结算金额,格式:0.00|
+|total_cost|Double|供应商结算金额(供应商供货成本-供应商品优惠+运费),格式:0.00|
 |final_amount|Double|最终金额,格式:0.00|
 |memo|String|买家留言|
 |created|String|下单时间,请使用ctime获取增量数据,格式:格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00|
@@ -313,6 +313,7 @@
 |cost|Double|供货商品单价|
 |amount|Double|销售商品总价|
 |pmt_amount|Double|优惠金额|
+|pro_pmt_amount|Double|供应商优惠金额,格式:0.00|
 |final_amount|Double|最终价格 = 总价格 - 优惠金额|
 |name|String|商品名称|
 |spec_value_name|String|商品规格名称|
