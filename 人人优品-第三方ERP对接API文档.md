@@ -100,7 +100,7 @@
 |end_time|String|是|查询结束时间,格式：yyyy-MM-dd HH:mm:ss 例如:2016-09-06 00:00:00 |
 |page_no|Number|否|页码，取值范围:大于零的整数。例如：10，默认值：1|
 |page_size|Number|否|每页记录数，取值范围:1-100的整数，例如:80,默认值：50|
-|out_status|String|否|WAIT_BUYER_PAY:等待买家付款,WAIT_SELLER_CHECK:买家已支付,SELLER_CONSIGNED_PART:卖家部分发货,WAIT_SELLER_SEND_GOODS:等待卖家发货 ,WAIT_BUYER_CONFIRM_GOODS :卖家已发货,TRADE_BUYER_SIGNED:买家已签收,TRADE_FINISHED:交易成功,TRADE_CLOSED:取消订单,TRADE_CLOSED_BY_RENREM:关闭订单，默认值：WAIT_SELLER_SEND_GOODS|
+|out_status|String|否|WAIT_SELLER_SEND_GOODS:等待卖家发货 ,WAIT_BUYER_CONFIRM_GOODS :卖家已发货,TRADE_BUYER_SIGNED:买家已签收,TRADE_FINISHED:交易成功,TRADE_CLOSED:取消订单。默认值：WAIT_SELLER_SEND_GOODS|
 |date_type|Number|否|1按创建时间，2按修改时间，3下单时间。默认：1|
 #### 返回值 ####
 |名称|类型|实例值|默认值|描述|
@@ -270,8 +270,8 @@
 |invoice|String|发票抬头|
 |invoice_type|String|发票类型: general-普票，added-增值发票|
 |pay_status|String|支付状态(PENDING-待付款,PAYED-已支付,REFUND_PROCESSING-退款处理中,REFUND_SUCCESS-退款成功,PARTIAL_REFUND-部分退款)|
-|ship_status|String|发货状态(NOT_SHIP-未发货,SENDING-已发货,DELIVERED-已签收,PARTIAL_RETURN-部分退货, FULL_RETURN-全部退货,PARTIAL_SENDING-部分发货,RETURN_PROCESSING-退货中)|
-|out_status|String|对外状态(WAIT_BUYER_PAY-等待买家付款,WAIT_SELLER_CHECK-买家已支付等待平台审核,买家已付款,SELLER_CONSIGNED_PART-卖家部分发货,WAIT_SELLER_SEND_GOODS-等待卖家发货,即:买家已付款,WAIT_BUYER_CONFIRM_GOODS-等待买家确认收货,即:卖家已发货,TRADE_BUYER_SIGNED-买家已签收,TRADE_FINISHED-交易成功,TRADE_CLOSED-付款以后用户退款成功，交易自动关闭,TRADE_CLOSED_BY_RENREM-付款以前，卖家或买家主动关闭交易)|
+|ship_status|String|发货状态(NOT_SHIP-未发货,SENDING-已发货,DELIVERED-已签收,PARTIAL_RETURN-部分退货, FULL_RETURN-全部退货,RETURN_PROCESSING-退货中)|
+|out_status|String|对外状态(WAIT_SELLER_SEND_GOODS-等待卖家发货,即:买家已付款,WAIT_BUYER_CONFIRM_GOODS-等待买家确认收货,即:卖家已发货,TRADE_BUYER_SIGNED-买家已签收,TRADE_FINISHED-交易成功,TRADE_CLOSED-付款以后用户退款成功，交易自动关闭|
 |itemnum|Number|订单商品数量|
 |mark_text|String|客服备注|
 |payed|Double|支付金额,格式:0.00|
