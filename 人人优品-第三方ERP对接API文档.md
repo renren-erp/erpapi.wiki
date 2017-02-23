@@ -63,6 +63,10 @@
 ```
 {
     "code": "0",
+    "description": "请求处理成功",
+    "totalCount": 14,
+    "pageNo": 1,
+    "pageSize": 14,
     "data": [
         {
             "code": "shunfeng",
@@ -72,9 +76,7 @@
             "code": "zhongtong",
             "name": "中通快递"
         }
-    ],
-    "description": "请求处理成功",
-    "totalCount": 2
+    ]
 }
 ```
 
