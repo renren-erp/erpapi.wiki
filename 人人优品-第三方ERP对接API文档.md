@@ -624,7 +624,7 @@
 |marketable|String|上架状态(instock:下架,onsale:出售中)|
 |ctime|String|创建时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
 |mtime|String|修改时间, 格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
-|products|List<Sku>|商品的规格集合|
+|products|List```<Sku>```|商品的规格集合|
 
 ### Sku ####
 |名称|类型|描述|
