@@ -533,39 +533,83 @@
 {
     "code": "0",
     "description": "请求处理成功",
-    "totalCount": 2,
+    "totalCount": 405,
     "pageNo": 1,
-    "pageSize": 50,
+    "pageSize": 3,
     "data": [
         {
-            "goods_id": "117",
-            "product_id": "55",
-            "title": "【开始抢购25元】韩国The face shop天然草本洗面奶170g",
-            "sku_name": "规格:水蜜桃味|深层去黑头",
-            "bn": "RA042004",
-            "sku": "8806364010684",
-            "marketable": "instock",
-            "price": 25,
-            "cost": 15,
-            "nums": 0,
-            "frozen_stocks": 0,
-            "ctime": "2016-08-19 12:34:00",
-            "mtime": "2016-08-19 12:34:00"
+            "goods_id": "2",
+            "title": "韩国 水晶保湿防晒喷雾150ml  SPF50亚洲销量冠军！",
+            "bn": "R0001GH000047",
+            "marketable": "onsale",
+            "ctime": "2017-03-15 09:42:37",
+            "mtime": "2017-03-15 09:42:37",
+            "products": [
+                {
+                    "goods_id": "2",
+                    "product_id": "6",
+                    "sku_name": "150ml",
+                    "bn": "R0001GH000047",
+                    "sku": "R0001GH00004701",
+                    "price": 69,
+                    "cost": 37,
+                    "nums": 198,
+                    "frozen_stocks": 0
+                }
+            ]
         },
         {
-            "goods_id": "117",
-            "product_id": "58",
-            "title": "【开始抢购25元】韩国The face shop天然草本洗面奶170g",
-            "sku_name": "规格:绿豆味|消炎抗痘",
-            "bn": "RA042004",
-            "sku": "8806364010646",
+            "goods_id": "4",
+            "title": "【开始抢购2包139元】最畅销单品NO1！早餐麦片销量第一！水果谷物麦片800g.",
+            "bn": "RE007003",
             "marketable": "instock",
-            "price": 25,
-            "cost": 15,
-            "nums": 0,
-            "frozen_stocks": 0,
-            "ctime": "2016-08-19 12:34:00",
-            "mtime": "2016-08-19 12:34:00"
+            "ctime": "2017-03-15 09:42:58",
+            "mtime": "2017-03-15 09:42:58",
+            "products": [
+                {
+                    "goods_id": "4",
+                    "product_id": "6",
+                    "sku_name": "规格:【1包装】【800G/包】",
+                    "bn": "RE007003",
+                    "sku": "4901330740672",
+                    "price": 75,
+                    "cost": 55,
+                    "nums": 0,
+                    "frozen_stocks": 0
+                },
+                {
+                    "goods_id": "4",
+                    "product_id": "6",
+                    "sku_name": "规格:【1包装】【800G/包】",
+                    "bn": "RE007003",
+                    "sku": "4901330740672",
+                    "price": 75,
+                    "cost": 55,
+                    "nums": 0,
+                    "frozen_stocks": 0
+                }
+            ]
+        },
+        {
+            "goods_id": "5",
+            "title": "韩国It’s skin伊思 晶钻蜗牛精华套装",
+            "bn": "R0001GH000028",
+            "marketable": "onsale",
+            "ctime": "2017-03-15 09:42:37",
+            "mtime": "2017-03-15 09:42:37",
+            "products": [
+                {
+                    "goods_id": "5",
+                    "product_id": "6",
+                    "sku_name": "面部精华40ml+眼部精华15ml",
+                    "bn": "R0001GH000028",
+                    "sku": "R0001GH00002801",
+                    "price": 169,
+                    "cost": 118,
+                    "nums": 35,
+                    "frozen_stocks": 0
+                }
+            ]
         }
     ]
 }
@@ -575,18 +619,25 @@
 |名称|类型|描述|
 |---|----|----|
 |goods_id|String|平台商品编号(id)|
+|title|String|商品名称|
+|bn|String|商品编码|
+|marketable|String|上架状态(instock:下架,onsale:出售中)|
+|ctime|String|创建时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
+|mtime|String|修改时间, 格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
+|products|List<Sku>|商品的规格集合|
+
+### Sku ####
+|名称|类型|描述|
+|---|----|----|
+|goods_id|String|平台商品编号(id)|
 |product_id|String|规格ID|
-|titel|String|商品名称|
 |sku_name|String|规格名称|
 |bn|String|商品编码|
 |sku|String|商品sku|
-|marketable|String|上架状态(instock:下架,onsale:出售中)|
 |price|Double|商品销售价格|
 |cost|Double|商品供货价格|
 |nums|Number|实际库存|
 |frozen_stocks|Number|冻结库存|
-|ctime|String|创建时间，格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
-|mtime|String|修改时间, 格式：yyyy-MM-dd HH:mm:ss,例如:2016-09-06 00:00:00 |
 
 
 ## 库存 ##
