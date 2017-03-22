@@ -382,7 +382,7 @@
 |pmt_amount|Double|优惠金额|
 |pro_pmt_amount|Double|供应商优惠金额,格式:0.00|
 |final_amount|Double|最终价格 = 总价格 - 优惠金额|
-|pro_final_amount|Double|供应商结算金额（数量*成本-供应商承担优化）,格式:0.00|
+|pro_final_amount|Double|供应商结算金额（数量*成本-供应商承担优惠）,格式:0.00|
 |name|String|商品名称|
 |spec_value_name|String|商品规格名称|
 |bn|String|商品编码|
